@@ -1,0 +1,174 @@
+/* -------------------------------
+   Base Reset and Font
+--------------------------------*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Barlow', sans-serif;
+}
+
+body, html, input, textarea, select, button, a {
+    font-family: 'Barlow', sans-serif !important;
+}
+/* -------------------------------
+   Header / Navbar
+--------------------------------*/
+header {
+  background: #333;
+  padding: 10px 30px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header .logo {
+  color: #fff;
+  font-size: 24px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+header .logo:hover {
+  color: #ff9800;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links li {
+  margin-left: 20px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: 5px;
+  transition: background 0.3s ease, transform 0.3s ease, color 0.3s ease;
+}
+
+.nav-links a:hover {
+  background: #ff5722;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* Auth Links */
+.auth-links a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  margin-left: 15px;
+  padding: 8px 12px;
+  border-radius: 5px;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.auth-links a:hover {
+  background: #ff9800;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* Dropdown */
+.dropdown {
+  position: relative;
+  display: inline-block;
+  margin-left: 15px;
+}
+
+.dropbtn {
+  background: #ff5722;
+  color: white;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.dropbtn:hover {
+  background: #ff9800;
+  transform: translateY(-2px);
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  right: 0;
+  background-color: #fff;
+  min-width: 160px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+  border-radius: 6px;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.dropdown-content a,
+.dropdown-content button {
+  color: #333;
+  padding: 10px 15px;
+  text-decoration: none;
+  display: block;
+  text-align: left;
+  border: none;
+  background: none;
+  width: 100%;
+  cursor: pointer;
+  font-family: 'Barlow', sans-serif;
+  transition: background 0.3s ease;
+}
+
+.dropdown-content a:hover,
+.dropdown-content button:hover {
+  background: #ff9800;
+  color: #fff;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* -------------------------------
+   Footer
+--------------------------------*/
+footer {
+  background: #333;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 50px;
+  font-family: 'Barlow', sans-serif;
+}
+
+/* -------------------------------
+   Form Elements (Login/Register)
+--------------------------------*/
+input, textarea, button, select {
+  font-family: 'Barlow', sans-serif !important;
+}
+
+/* Smooth Transitions */
+a, button, input, select, textarea {
+  transition: all 0.3s ease;
+}

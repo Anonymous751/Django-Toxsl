@@ -1,0 +1,35 @@
+{% extends 'myapp/base.html' %}
+{% load static %}
+
+{% block title %}Home - MyWebsite{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'myapp/css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero">
+  <h2 class="hero-title">Welcome to My Website</h2>
+  <p class="hero-subtitle">Building modern pages with animations & effects.</p>
+  <button class="hero-btn">Get Started</button>
+</section>
+
+<!-- Features Section -->
+<section class="features">
+  <div class="card">
+    <h3>Fast</h3>
+    <p>Optimized for speed and performance.</p>
+  </div>
+  <div class="card">
+    <h3>Responsive</h3>
+    <p>Looks great on any device and screen size.</p>
+  </div>
+  <div class="card">
+    <h3>Modern</h3>
+    <p>Built with the latest web technologies.</p>
+  </div>
+</section>
+
+{% endblock %}

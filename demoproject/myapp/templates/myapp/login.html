@@ -1,0 +1,178 @@
+{% extends 'myapp/base.html' %}
+{% load static %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<section class="auth-form-wrapper">
+  <div class="auth-form card">
+    <h2>Login</h2>
+
+    {% if messages %}
+      {% for message in messages %}
+        <p class="message {{ message.tags }}">{{ message }}</p>
+      {% endfor %}
+    {% endif %}
+
+    <form method="POST" class="login-form">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="form-group">
+          {{ field.label_tag }}
+          {{ field }}
+          {% if field.errors %}
+            <small class="field-error">{{ field.errors|striptags }}</small>
+          {% endif %}
+        </div>
+      {% endfor %}
+      <button type="submit">Login</button>
+    </form>
+
+    <p class="register-link">Don't have an account? <a href="{% url 'register' %}">Register here</a></p>
+  </div>
+</section>
+
+<style>
+/* ===== Wrapper ===== */
+.auth-form-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 90vh;
+  background: linear-gradient(135deg, #ff9800, #ff5722);
+  animation: backgroundShift 10s ease-in-out infinite alternate;
+  padding: 20px;
+}
+
+/* ===== Card ===== */
+.auth-form {
+  background: #fff;
+  padding: 1rem 2rem;
+  border-radius: 15px;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+  opacity: 0;
+  transform: translateY(-50px);
+  animation: fadeInUp 0.8s forwards;
+}
+
+/* Heading */
+.auth-form h2 {
+  font-size: 2.2rem;
+  color: #ff5722;
+  margin-bottom: 2rem;
+  font-family: 'Arial', sans-serif;
+}
+
+/* ===== Form Fields ===== */
+.login-form .form-group {
+  margin-bottom: 1.5rem;
+  text-align: left;
+  width: 100%;
+}
+
+.login-form label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: #555;
+}
+
+.login-form input {
+  width: 100%;
+  padding: 0.85rem 1.2rem; /* more padding for left-right */
+  border: 1px solid #ccc;
+  border-radius: 50px;
+  outline: none;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.login-form input:focus {
+  border-color: #ff5722;
+  box-shadow: 0 0 10px rgba(255,87,34,0.3);
+  transform: scale(1.02);
+}
+/* Error message below field */
+.field-error {
+  color: #d8000c;
+  font-size: 0.85rem;
+  margin-top: 0.3rem;
+}
+
+/* ===== Submit Button ===== */
+.login-form button {
+  width: 100%;
+  padding: 0.85rem;
+  border: none;
+  border-radius: 50px;
+  background: #ff9800;
+  color: white;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 0.5rem;
+}
+
+.login-form button:hover {
+  background: #ff5722;
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(255,87,34,0.4);
+}
+
+/* ===== Messages ===== */
+.message {
+  margin-bottom: 1rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 5px;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.message.error {
+  color: #d8000c;
+  background-color: #ffd2d2;
+}
+
+.message.success {
+  color: #4f8a10;
+  background-color: #dff2bf;
+}
+
+/* ===== Register Link ===== */
+.register-link {
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  display: block;
+  text-align: center;
+}
+
+.register-link a {
+  color: #ff9800;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.register-link a:hover {
+  color: #ff5722;
+  text-decoration: underline;
+  transform: scale(1.05);
+}
+
+/* ===== Animations ===== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(-50px);}
+  to { opacity: 1; transform: translateY(0);}
+}
+
+@keyframes backgroundShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+</style>
+{% endblock %}

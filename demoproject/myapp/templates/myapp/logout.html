@@ -1,0 +1,14 @@
+{% extends 'myapp/base.html' %}
+{% block title %}Logged Out - MyWebsite{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'myapp/css/auth.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="auth-form">
+  <h2>You are Logged Out</h2>
+  <p>Thanks for visiting! See you again soon.</p>
+  <a href="{% url 'home' %}" class="btn">Go to Home</a>
+</section>
+{% endblock %}
